@@ -84,6 +84,7 @@ initGalleryMotion();
     if (item.episodes && !hallOnly) watched.write(item.id, episode);
     const videoId = part?.youtubeId || (!item.src && item.youtubeId);
     $('#player-title').textContent = part ? part.title : item.title;
+    $('#inquire-work').href = 'inquiry.html?work=' + encodeURIComponent(part?.title || item.title);
     $('#player-label').textContent = `${item.label} · ${part ? episodeDuration(part.duration) : item.duration || ''}`;
     $('#player-description').textContent = item.description + (hallOnly && item.episodes?.length > 1 ? `　放映廳放第一支影片；全部 ${item.episodes.length} 支在下面「看作品」可以選集。` : '');
     $('.work-share').hidden = true;
