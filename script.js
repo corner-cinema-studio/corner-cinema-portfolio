@@ -84,6 +84,24 @@ initGalleryMotion();
     if (item.episodes && !hallOnly) watched.write(item.id, episode);
     const videoId = part?.youtubeId || (!item.src && item.youtubeId);
     $('#player-title').textContent = part ? part.title : item.title;
+    const kind = item.category === 'photo' || item.id === 'code-photo-promo' ? 'photo'
+      : item.category === 'mv' ? 'song'
+      : item.category === 'code' ? 'edit' : '';
+    const offer = kind && document.querySelector('#commissions [data-order="' + kind + '"]');
+    const order = $('#player-order');
+    const note = $('#player-order-note');
+    if (order && note) {
+      order.hidden = note.hidden = !offer;
+      if (offer) {
+        order.href = offer.href;
+        order.textContent = '到達人網看' + offer.dataset.short + '方案 ↗';
+        order.setAttribute('aria-label', order.textContent.slice(0, -2) + '，另開分頁');
+      } else {
+        order.removeAttribute('href');
+        order.removeAttribute('aria-label');
+        order.textContent = '';
+      }
+    }
     $('#player-label').textContent = `${item.label} · ${part ? episodeDuration(part.duration) : item.duration || ''}`;
     $('#player-description').textContent = item.description + (hallOnly && item.episodes?.length > 1 ? `　放映廳放第一支影片；全部 ${item.episodes.length} 支在下面「看作品」可以選集。` : '');
     $('.work-share').hidden = true;
