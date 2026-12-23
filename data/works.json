@@ -588,5 +588,27 @@
     "added": "2026-12-16",
     "duration": "9 分 1 秒",
     "youtubeId": "_e0afALC9Zg"
+  },
+  {
+    "id": "yt-vwmjqath6s",
+    "title": "原來電扶梯兩側都能站",
+    "subtitle": "其他作品",
+    "category": "other",
+    "label": "其他作品",
+    "poster": "assets/yt-vwmjqath6s.jpg",
+    "description": "",
+    "added": "2026-12-24",
+    "youtubeId": "Vwm-jQAth6s"
+  },
+  {
+    "id": "yt-x9zqy6661wi",
+    "title": "結帳時，噗嚕怎麼把這張卡也遞出去了？",
+    "subtitle": "其他作品",
+    "category": "other",
+    "label": "其他作品",
+    "poster": "assets/yt-x9zqy6661wi.jpg",
+    "description": "",
+    "added": "2026-12-24",
+    "youtubeId": "x9zqY6661WI"
   }
 ]
